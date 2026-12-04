@@ -247,6 +247,26 @@ p {
     border: 2px solid var(--ink);
     border-radius: 2rem;
     font-weight: 600;
+    animation: tag-appear 400ms ease-out both;
+    transition: transform 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+.tags li:hover {
+    transform: translateY(-3px);
+    background: var(--ink);
+    color: var(--side-text);
+}
+
+@keyframes tag-appear {
+    from {
+        opacity: 0;
+        transform: translateY(0.5rem);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* Formations et expériences */
@@ -436,5 +456,10 @@ a:focus-visible {
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
+    }
+
+    .tags li {
+        animation: none;
+        transition: none;
     }
 }
