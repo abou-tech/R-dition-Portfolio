@@ -42,3 +42,11 @@ if (menu && menuToggle) {
         }
     });
 }
+
+
+
+  new QRCode(document.querySelector("#qrcode"), {
+    text: "https://abou-tech.github.io/R-dition-Portfolio/#accueil",
+    width: 80,
+    height: 80
+  });

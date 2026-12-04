@@ -463,3 +463,8 @@ a:focus-visible {
         transition: none;
     }
 }
+#qrcode {
+    width: 80px;
+    height: 80px;
+    margin-left: 1rem;
+}
