@@ -4,31 +4,32 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta
-		content="Portfolio d'ABOUTOU OUATTARA - Etudiant en Licence Pro CRRW (Conception, Rédaction et Réalisation Web) Parcous Intégration et Web Design"
-		name="description">
+	<meta name="description"
+		content="Portfolio et CV web d'Aboutou Ouattara, étudiant en Licence professionnelle CRRW, parcours Intégration et Web Design.">
 	<meta content="ABOUTOU OUATTARA" name="author">
-	<meta name="description" content="Portfolio d'Aboutou Ouattara">
-	<title>Aboutou Ouattara | Portfolio</title>
+	<title>Aboutou Ouattara | Accueil et CV</title>
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap"
 		rel="stylesheet">
 	<link rel="icon" type="image/png" href="./images/icons/7867852.png" />
-	<link rel="stylesheet" href="./css/style1.css">
+	<link rel="stylesheet" href="./css/main.css">
 	<script src="./js/script.js" defer></script>
 </head>
 
 <body>
 	<nav class="menu" aria-label="Navigation principale">
-		<img src="./images/Portrait professionnel en costume noir.png" alt="photo professionnel" class="profil">
+		<img src="./images/Portrait professionnel en costume noir.png" alt="Portrait professionnel d'Aboutou Ouattara" class="profil">
 		<p class="menu__name">Aboutou<br>Ouattara</p>
-		<ul>
+		<button class="menu__toggle" type="button" aria-expanded="false" aria-controls="menu-liens"
+			aria-label="Ouvrir le menu">☰</button>
+		<ul id="menu-liens">
 			<li><a href="#accueil">Accueil</a></li>
 			<li><a href="#apropos">À propos</a></li>
 			<li><a href="#portfolio">Portfolio</a></li>
 			<li><a href="#certifications">Certifications</a></li>
 			<li><a href="#competences">Compétences</a></li>
+			<li><a href="#interets">Centres d’intérêt</a></li>
 			<li><a href="#formations">Formations</a></li>
 			<li><a href="#experiences">Expériences</a></li>
 			<li><a href="#contact">Contact</a></li>
@@ -38,44 +39,31 @@
 	<main>
 		<section id="accueil" class="hero">
 			<h1>Développeur full stack, de l’interface à la base de données.</h1>
-			<p>Je suis actuellement étudiant en <strong>Licence Professionnelle CRRW (Conception, Rédaction et Réalisation Web), parcours Intégration et Web Design</strong>.</p>
+			<p>Je suis actuellement étudiant en <strong>Licence Professionnelle CRRW (Conception, Rédaction et
+					Réalisation Web), parcours Intégration et Web Design</strong>.</p>
 			<a class="button" href="#portfolio">Voir mon portfolio</a>
 		</section>
 
 		<section id="apropos">
 			<h2>À propos</h2>
-			<p>
-
-				Passionné par le développement web et les nouvelles technologies, je suis actuellement étudiant en
-				<strong>Licence Professionnelle CRRW (Conception, Rédaction et Réalisation Web), parcours Intégration et Web
-				Design</strong>.
-
-				Mon parcours académique, notamment mon BTS Services Informatiques aux Organisations (SIO), option SLAM,
-				m'a permis d'acquérir de solides bases en programmation, en développement d'applications et en gestion
-				de bases de données.
-
-				Au fil de mes projets et de mes expériences, j'ai développé des compétences en <strong>HTML, CSS, JavaScript,
-				PHP, Java, Python et SQL</strong>, ainsi qu'une expérience dans l'utilisation de frameworks et d'outils de
-				développement tels qu'Angular et Symfony.
-
-				Je m'intéresse particulièrement à la conception d'interfaces web modernes, intuitives et responsives,
-				tout en accordant une attention particulière à l'expérience utilisateur (UX) et à l'identité visuelle
-				(UI).
-
-				Curieux, rigoureux et motivé, j'aime apprendre, relever de nouveaux défis techniques et transformer des
-				idées en solutions numériques concrètes.
-
-				<strong>Mon objectif professionnel : </strong>évoluer vers le métier de développeur Full Stack et participer à la
-				conception et à la réalisation de projets web innovants.</p>
+			<p>Passionné par le développement web et les nouvelles technologies, je suis étudiant en Licence
+				Professionnelle CRRW, parcours Intégration et Web Design.</p>
+			<p>Mon parcours, notamment mon BTS SIO option SLAM, m’a permis d’acquérir des bases solides en
+				programmation, développement d’applications et gestion de bases de données.</p>
+			<p>Je travaille avec HTML, CSS, JavaScript, PHP, Java, Python et SQL, ainsi qu’avec des outils comme
+				Angular et Symfony. Je m’intéresse particulièrement à la conception d’interfaces accessibles,
+				responsives et centrées sur l’expérience utilisateur.</p>
+			<p>Curieux et rigoureux, je souhaite évoluer vers le développement Full Stack et participer à des
+				projets web innovants.</p>
 		</section>
 		<section id="portfolio">
 			<a href="portfolio.html">
 				<h2>Portfolio</h2>
 			</a>
 			<div class="filters">
-				<button type="button" data-filter="all" class="is-active">Tous</button>
-				<button type="button" data-filter="personnels">Projets personnels</button>
-				<button type="button" data-filter="professionnels">Projets professionnels</button>
+				<button type="button" data-filter="all" class="is-active" aria-pressed="true">Tous</button>
+				<button type="button" data-filter="personnels" aria-pressed="false">Projets personnels</button>
+				<button type="button" data-filter="professionnels" aria-pressed="false">Projets professionnels</button>
 			</div>
 
 			<div class="projects">
@@ -84,8 +72,9 @@
 						<img src="projets/atlantik-app1.png" alt="Application Atlantik, page d'accueil">
 					</a>
 					<figcaption>
-						<h4>Application Atlantik</h4>
+						<h3>Application Atlantik</h3>
 						<p>Page d'accueil</p>
+						<a class="project-details" href="portfolio.html#atlantik">Découvrir le projet</a>
 					</figcaption>
 				</figure>
 				<figure class="project" data-category="professionnels">
@@ -93,8 +82,9 @@
 						<img src="projets/bibliodrive1.png" alt="Application Bibliodrive">
 					</a>
 					<figcaption>
-						<h4>Application Bibliodrive</h4>
+						<h3>Application Bibliodrive</h3>
 						<p>Page d'accueil</p>
+						<a class="project-details" href="portfolio.html#bibliodrive">Découvrir le projet</a>
 					</figcaption>
 				</figure>
 				<figure class="project" data-category="professionnels">
@@ -102,8 +92,9 @@
 						<img src="projets/javaprojetAsso1.jpg" alt="Application Java">
 					</a>
 					<figcaption>
-						<h4>Application Autisme</h4>
+						<h3>Application Autisme</h3>
 						<p>Page d'accueil</p>
+						<a class="project-details" href="portfolio.html#autisme-tregor">Découvrir le projet</a>
 					</figcaption>
 				</figure>
 				<figure class="project" data-category="professionnels">
@@ -111,26 +102,19 @@
 						<img src="projets/symfony1.jpg" alt="Application symfony">
 					</a>
 					<figcaption>
-						<h4>Application Port de Pontrieux</h4>
+						<h3>Application Port de Pontrieux</h3>
 						<p>Page d'accueil</p>
-					</figcaption>
-				</figure>
-				<figure class="project" data-category="professionnels">
-					<a href="projets/javaprojetGym1.jpg">
-						<img src="projets/javaprojetGym1.jpg" alt="Application Java">
-					</a>
-					<figcaption>
-						<h4>Application Salle de Gym</h4>
-						<p>Page d'accueil</p>
+						<a class="project-details" href="portfolio.html#port-pontrieux">Découvrir le projet</a>
 					</figcaption>
 				</figure>
 				<figure class="project" data-category="personnels">
 					<a href="projets/maquette.png">
-						<img src="projets/maquette.png" alt="Application CodeIgniter4">
+						<img src="projets/maquette.png" alt="Maquette du site vitrine du Pôle de Santé">
 					</a>
 					<figcaption>
-						<h4>Application Pôle de Santé</h4>
-						<p>Vitrine</p>
+						<h3>Site vitrine du Pôle de Santé</h3>
+						<p>Maquette de site vitrine</p>
+						<a class="project-details" href="portfolio.html#pole-sante">Découvrir le projet</a>
 					</figcaption>
 				</figure>
 			</div>
@@ -150,7 +134,6 @@
 				</figure>
 			</div>
 		</section>
-		</section>
 		<section id="competences">
 			<h2>Compétences</h2>
 			<ul class="tags">
@@ -165,34 +148,41 @@
 				<li>TypeScript</li>
 			</ul>
 		</section>
+		<section id="interets">
+			<h2>Centres d’intérêt</h2>
+			<ul class="tags">
+				<li>Développement web</li>
+				<li>Nouvelles technologies</li>
+				<li>Conception UI/UX</li>
+				<li>Création d’applications</li>
+			</ul>
+		</section>
 
 		<section id="formations">
 			<h2>Formations</h2>
 			<ol class="timeline">
 				<li>
-					<h3>Licence pro CRRW (Conception Rédaction et Réalisation Web) Parcours Intégration et Web Design
+					<h3>Licence pro CRRW (Conception, Rédaction et Réalisation Web), parcours Intégration et Web Design
 					</h3>
-					<p class="meta">URCA - Charleville-Mézières, sept. 2026 - juil. 2027</p>
-					<p>Une phrase sur le contenu de la formation.</p>
+					<p class="meta">URCA, Charleville-Mézières, sept. 2026 à juil. 2027</p>
 				</li>
 				<li>
 					<h3>Classe préparatoire ATS (Adaptation Technicien Supérieur)</h3>
-					<p class="meta">Lycée Félix le Dantec - Lannion, sept. 2025 - juin 2026</p>
-					<p>Une phrase sur le contenu de la formation.</p>
+					<p class="meta">Lycée Félix Le Dantec, Lannion, sept. 2025 à juin 2026</p>
 				</li>
 				<li>
-					<h3>BTS SIO (Services Informatique aux Organisations) option SLAM (Solution Logiciels Applications
-						et Métiers)</h3>
-					<p class="meta">Lycée François Rabelais - Saint-Brieuc, sept.2023 - mai 2025</p>
+					<h3>BTS SIO (Services Informatiques aux Organisations), option SLAM (Solutions Logicielles et
+						Applications Métiers)</h3>
+					<p class="meta">Lycée François Rabelais, Saint-Brieuc, sept. 2023 à mai 2025</p>
 				</li>
 				<li>
-					<h3>BUT Réseaux & Télécoms</h3>
-					<p class="meta">Universite de Rennes 1 - Lannion, sept.2022 - juin 2023</p>
+					<h3>BUT Réseaux &amp; Télécoms</h3>
+					<p class="meta">Université de Rennes 1, Lannion, sept. 2022 à juin 2023</p>
 				</li>
 				<li>
-					<h3>Bac STI2D (Sciences Technologies Industriells et Développement Durable) option EE (Energies
-						environnementales)</h3>
-					<p class="meta">Lycée Félix le Dantec - Lannion, sept.2019 - juil.2022</p>
+					<h3>Bac STI2D (Sciences et Technologies de l'Industrie et du Développement Durable), option EE
+						(Énergies et Environnement)</h3>
+					<p class="meta">Lycée Félix Le Dantec, Lannion, sept. 2019 à juil. 2022</p>
 				</li>
 			</ol>
 		</section>
@@ -202,32 +192,35 @@
 			<ol class="timeline">
 				<li>
 					<h3>Réalisation d'une FAQ</h3>
-					<p class="meta">PRESCOM, jan.2025 - fév.2025</p>
-					<p>Projet R&D Web/App : application FAQ centralisant les réponses aux questions récurrentes pour
+					<p class="meta">PRESCOM, janv. 2025 à févr. 2025</p>
+					<p>Projet R&amp;D Web/App : application FAQ centralisant les réponses aux questions récurrentes pour
 						faire gagner du temps aux utilisateurs.</p>
-					<ol class="timeline">
+					<ul class="details">
 						<li>Récupération de données de services externes via SOAP</li>
 						<li>Interface en Angular Material, back-end en Python, état géré par les services Angular</li>
 						<li>Connexion front/back par appels HTTP ; tests d'intégration et tests utilisateurs auprès d'un
 							groupe pilote</li>
-					</ol>
+					</ul>
 				</li>
 				<li>
 					<h3>Automatisation et tests de non-régression sur IHM</h3>
-					<p class="meta">PRESCOM , juin 2024 - juil.2024</p>
+					<p class="meta">PRESCOM, juin 2024 à juil. 2024</p>
 					<p>Automatisation de tests web (télécommunications) : installation automatisée d'OS et de logiciels
 						pour exécuter des tests.</p>
-					<ol class="timeline">
+					<ul class="details">
 						<li>Environnement de test sur Windows 10 (Python, Robot Framework, RIDE, Node.js, Java)</li>
 						<li>Tests de non-régression automatisés sur 3 IHM web : configurateur, Omnidispatch, supervision
 							(radio PTT)</li>
-					</ol>
+					</ul>
 				</li>
 			</ol>
 		</section>
-		<section id="contact">
-			<a href="contact.html" class="contacter">Me contacter</a>
-		</section>
+		<footer id="contact">
+			<h2>Contact</h2>
+			<p>Vous pouvez me joindre par e-mail : <a href="mailto:aboutou.ouattara@etudiant.univ-reims.fr">aboutou.ouattara@etudiant.univ-reims.fr</a></p>
+			<a href="contact.html" class="contacter">Accéder au formulaire</a>
+			<p class="site-footer__copyright">&copy; 2026 Aboutou Ouattara</p>
+		</footer>
 	</main>
 </body>
 
