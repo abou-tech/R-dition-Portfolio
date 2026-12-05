@@ -4,6 +4,10 @@
 
 Skill Shop est une application monopage réalisée uniquement avec HTML, CSS et JavaScript natif. Elle propose un portefeuille de crédits, un catalogue fixe de dix compétences, un panier d'achat, un suivi des compétences acquises et une zone de production de crédits. L'interface s'adapte aux écrans mobiles, prend en charge la navigation clavier et annonce les changements importants aux technologies d'assistance.
 
+Les classes des composants suivent une convention BEM : le bloc nomme le composant, `__` ses éléments et `--` ses variantes ou états. Les mêmes noms sont utilisés dans le HTML, les styles et les classes créées par JavaScript.
+
+Le bouton de thème applique la classe `dark` à l'élément racine. Les couleurs du thème clair et du thème sombre sont définies par variables CSS ; le choix est mémorisé dans `localStorage` sous `portfolio-theme`, avec la préférence système utilisée lors de la première visite. Le même script et la même préférence sont partagés entre les pages du portfolio et Skill Shop.
+
 ## Choix d'implémentation
 
 - **Catalogue — option A, données fixes :** les dix offres sont centralisées dans le tableau `CATALOGUE` de `app.js`, avec un identifiant stable, un nom, une catégorie, un prix et une description. Ce choix permet de garder les achats vérifiables et d'éviter que des valeurs saisies dans un formulaire ne contournent les règles du magasin.

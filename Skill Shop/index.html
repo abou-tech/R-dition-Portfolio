@@ -1,140 +1,171 @@
 <!doctype html>
 <html lang="fr">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#14213d">
-  <meta name="description" content="Marché des Compétences : développez votre portefeuille de compétences avec des crédits virtuels.">
+  <meta name="description"
+    content="Marché des Compétences : développez votre portefeuille de compétences avec des crédits virtuels.">
   <title>Skill Shop — Marché des Compétences</title>
   <link rel="icon" type="image/png" href="../images/icons/7867852.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script src="../js/theme.js" defer></script>
   <script src="app.js" defer></script>
 </head>
+
 <body>
   <a class="skip-link" href="#main">Aller au contenu</a>
-  <header class="site-header">
-    <nav class="navigation shell" aria-label="Navigation principale">
-      <a class="brand" href="#accueil" aria-label="Skill Shop, accueil">
-        <span class="brand-mark" aria-hidden="true">S</span>
-        <span>skill<span class="brand-accent">shop</span></span>
+  <header class="shop-header">
+    <nav class="shop-navigation content-container" aria-label="Navigation principale">
+      <a class="shop-brand" href="#accueil" aria-label="Skill Shop, accueil">
+        <span class="shop-brand__mark" aria-hidden="true">S</span>
+        <span>skill<span class="shop-brand__accent">shop</span></span>
       </a>
-      <div class="nav-links">
+      <div class="shop-navigation__links">
         <a href="../index.html">Portfolio</a>
         <a href="#catalogue">Catalogue</a>
         <a href="#production">Production</a>
         <a href="#portefeuille">Portefeuille</a>
       </div>
-      <a class="nav-balance" href="#portefeuille"><span aria-hidden="true">◈</span> <span id="nav-credits">—</span> crédits</a>
+      <a class="shop-navigation__balance" href="#portefeuille"><span aria-hidden="true">◈</span> <span
+          id="nav-credits">—</span> crédits</a>
+      <button id="theme-toggle" type="button" aria-label="Basculer le thème clair/sombre" aria-pressed="false"
+        class="shop-theme-toggle">
+        Mode sombre
+      </button>
     </nav>
   </header>
 
   <main id="main">
-    <section class="hero shell" id="accueil" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot"></span> VOTRE TERRAIN DE PROGRESSION</p>
+    <section class="intro-section content-container" id="accueil" aria-labelledby="hero-title">
+      <div class="intro-section__content">
+        <p class="section-label"><span class="status-dot"></span> VOTRE TERRAIN DE PROGRESSION</p>
         <h1 id="hero-title">Investissez dans<br>ce que vous <span>savez faire.</span></h1>
-        <p class="hero-description">Échangez vos crédits contre des compétences. Construisez votre prochain niveau, une acquisition à la fois.</p>
-        <a class="button button-primary hero-cta" href="#catalogue">Explorer le catalogue <span aria-hidden="true">↘</span></a>
+        <p class="intro-section__description">Échangez vos crédits contre des compétences. Construisez votre prochain
+          niveau, une acquisition à la fois.</p>
+        <a class="action-button action-button--primary intro-section__action" href="#catalogue">Explorer le catalogue
+          <span aria-hidden="true">↘</span></a>
       </div>
-      <div class="hero-visual" aria-hidden="true">
-        <div class="orbit orbit-one"></div>
-        <div class="orbit orbit-two"></div>
-        <div class="orbit-core"><span>+</span></div>
-        <div class="float-chip chip-top">LEARN <span>↗</span></div>
-        <div class="float-chip chip-bottom"><span class="chip-dot"></span> NEXT LEVEL</div>
-        <span class="visual-star star-one">✳</span>
-        <span class="visual-star star-two">✦</span>
+      <div class="intro-section__visual" aria-hidden="true">
+        <div class="decorative-orbit decorative-orbit--primary"></div>
+        <div class="decorative-orbit decorative-orbit--secondary"></div>
+        <div class="decorative-orbit__center"><span>+</span></div>
+        <div class="floating-label floating-label--top">LEARN <span>↗</span></div>
+        <div class="floating-label floating-label--bottom"><span class="status-dot"></span> NEXT LEVEL</div>
+        <span class="decorative-star decorative-star--primary">✳</span>
+        <span class="decorative-star decorative-star--secondary">✦</span>
       </div>
     </section>
 
-    <section class="stats shell" id="portefeuille" aria-label="Résumé du portefeuille">
-      <article class="stat-card balance-card">
-        <div class="stat-icon" aria-hidden="true">◈</div>
-        <div><p class="stat-label">MON PORTEFEUILLE</p><p class="stat-value"><span id="credits">0</span> <span>crédits</span></p></div>
-        <span class="stat-indicator">ACTIF</span>
+    <section class="wallet-summary content-container" id="portefeuille" aria-label="Résumé du portefeuille">
+      <article class="summary-card summary-card--balance">
+        <div class="summary-card__icon" aria-hidden="true">◈</div>
+        <div>
+          <p class="summary-card__label">MON PORTEFEUILLE</p>
+          <p class="summary-card__value"><span id="credits">0</span> <span>crédits</span></p>
+        </div>
+        <span class="summary-card__status">ACTIF</span>
       </article>
-      <article class="stat-card">
-        <div class="stat-icon icon-lime" aria-hidden="true">✳</div>
-        <div><p class="stat-label">COMPÉTENCES ACQUISES</p><p class="stat-value"><span id="acquired-count">0</span> <span id="acquired-unit">compétences</span></p></div>
+      <article class="summary-card">
+        <div class="summary-card__icon summary-card__icon--accent" aria-hidden="true">✳</div>
+        <div>
+          <p class="summary-card__label">COMPÉTENCES ACQUISES</p>
+          <p class="summary-card__value"><span id="acquired-count">0</span> <span id="acquired-unit">compétences</span>
+          </p>
+        </div>
       </article>
-      <article class="stat-card">
-        <div class="stat-icon icon-violet" aria-hidden="true">▤</div>
-        <div><p class="stat-label">DANS MON PANIER</p><p class="stat-value"><span id="cart-count">0</span> <span id="cart-unit">articles</span></p></div>
+      <article class="summary-card">
+        <div class="summary-card__icon summary-card__icon--secondary" aria-hidden="true">▤</div>
+        <div>
+          <p class="summary-card__label">DANS MON PANIER</p>
+          <p class="summary-card__value"><span id="cart-count">0</span> <span id="cart-unit">articles</span></p>
+        </div>
       </article>
     </section>
 
-    <section class="catalogue-section shell section-space" id="catalogue" aria-labelledby="catalogue-title">
+    <section class="skill-catalogue content-container section--spaced" id="catalogue" aria-labelledby="catalogue-title">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">01 — LA SÉLECTION</p>
-          <h2 id="catalogue-title">Le catalogue<span class="heading-period">.</span></h2>
-          <p class="section-description">Des compétences concrètes pour faire évoluer votre savoir-faire.</p>
+          <p class="section-label">01 — LA SÉLECTION</p>
+          <h2 id="catalogue-title">Le catalogue<span class="section-heading__period">.</span></h2>
+          <p class="section-heading__description">Des compétences concrètes pour faire évoluer votre savoir-faire.</p>
         </div>
-        <span class="catalogue-count"><span id="catalogue-count">10</span> compétences disponibles</span>
+        <span class="skill-catalogue__count"><span id="catalogue-count">10</span> compétences disponibles</span>
       </div>
-      <div class="skill-grid" id="skill-grid" aria-live="polite"></div>
+      <div class="skill-card-grid" id="skill-grid" aria-live="polite"></div>
     </section>
 
-    <section class="workspace shell section-space" aria-label="Gestion du panier et production">
-      <section class="panel cart-panel" id="panier" aria-labelledby="cart-title">
-        <div class="panel-heading">
+    <section class="shop-workspace content-container section--spaced" aria-label="Gestion du panier et production">
+      <section class="content-panel cart-panel" id="panier" aria-labelledby="cart-title">
+        <div class="content-panel__heading">
           <div>
-            <p class="eyebrow">02 — VOTRE SÉLECTION</p>
-            <h2 id="cart-title">Le panier<span class="heading-period">.</span></h2>
+            <p class="section-label">02 — VOTRE SÉLECTION</p>
+            <h2 id="cart-title">Le panier<span class="section-heading__period">.</span></h2>
           </div>
-          <button class="text-button" id="clear-cart" type="button" aria-label="Vider le panier">Vider <span aria-hidden="true">×</span></button>
+          <button class="cart-panel__clear-button" id="clear-cart" type="button" aria-label="Vider le panier">Vider
+            <span aria-hidden="true">×</span></button>
         </div>
-        <ul class="cart-list" id="cart-list" aria-label="Articles du panier"></ul>
-        <p class="empty-state" id="cart-empty">Votre panier attend sa première compétence.</p>
-        <div class="cart-total"><span>Total de la sélection</span><strong><span id="cart-total">0</span> crédits</strong></div>
-        <button class="button button-primary buy-button" id="buy-button" type="button">Valider l'achat <span aria-hidden="true">→</span></button>
-        <p class="shortcut-note"><kbd>C</kbd> vider le panier <span>·</span> <kbd>P</kbd> masquer le panier</p>
+        <ul class="cart-panel__items" id="cart-list" aria-label="Articles du panier"></ul>
+        <p class="empty-message" id="cart-empty">Votre panier attend sa première compétence.</p>
+        <div class="cart-panel__total"><span>Total de la sélection</span><strong><span id="cart-total">0</span>
+            crédits</strong></div>
+        <button class="action-button action-button--primary cart-panel__checkout" id="buy-button" type="button">Valider
+          l'achat <span aria-hidden="true">→</span></button>
+        <p class="cart-panel__shortcuts"><kbd>C</kbd> vider le panier <span>·</span> <kbd>P</kbd> masquer le panier</p>
       </section>
 
-      <section class="panel production-panel" id="production" aria-labelledby="production-title">
-        <div class="panel-heading">
+      <section class="content-panel production-panel" id="production" aria-labelledby="production-title">
+        <div class="content-panel__heading">
           <div>
-            <p class="eyebrow">03 — PASSEZ À L'ACTION</p>
-            <h2 id="production-title">Zone de production<span class="heading-period">.</span></h2>
+            <p class="section-label">03 — PASSEZ À L'ACTION</p>
+            <h2 id="production-title">Zone de production<span class="section-heading__period">.</span></h2>
           </div>
-          <span class="production-icon" aria-hidden="true">↗</span>
+          <span class="production-panel__icon" aria-hidden="true">↗</span>
         </div>
-        <p class="production-copy">Le temps investi aujourd'hui devient le pouvoir d'achat de demain.</p>
+        <p class="production-panel__description">Le temps investi aujourd'hui devient le pouvoir d'achat de demain.</p>
         <form id="production-form">
           <label for="hours">Temps alloué <span>(en heures)</span></label>
-          <div class="production-input-row">
+          <div class="production-form__controls">
             <input id="hours" name="hours" type="number" min="0.5" max="24" step="0.5" placeholder="Ex. 2" required>
-            <button class="button button-light" id="production-button" type="submit">Lancer la production <span aria-hidden="true">↗</span></button>
+            <button class="action-button action-button--secondary" id="production-button" type="submit">Lancer la
+              production <span aria-hidden="true">↗</span></button>
           </div>
-          <p class="rate-note">Chaque heure produite rapporte <strong>20 crédits</strong>. De 0,5 à 24 heures.</p>
+          <p class="production-form__rate">Chaque heure produite rapporte <strong>20 crédits</strong>. De 0,5 à 24
+            heures.</p>
         </form>
-        <div class="production-result" id="production-result" role="status" aria-live="polite"></div>
+        <div class="production-form__result" id="production-result" role="status" aria-live="polite"></div>
       </section>
     </section>
 
-    <section class="acquired-section shell section-space" aria-labelledby="acquired-title">
-      <div class="section-heading acquired-heading">
+    <section class="acquired-section content-container section--spaced" aria-labelledby="acquired-title">
+      <div class="section-heading acquired-section__heading">
         <div>
-          <p class="eyebrow">04 — LE CHEMIN PARCOURU</p>
-          <h2 id="acquired-title">Mes compétences<span class="heading-period">.</span></h2>
+          <p class="section-label">04 — LE CHEMIN PARCOURU</p>
+          <h2 id="acquired-title">Mes compétences<span class="section-heading__period">.</span></h2>
         </div>
-        <span class="acquired-total"><span id="acquired-total">0</span><span id="acquired-suffix"> acquises</span></span>
+        <span class="acquired-section__count"><span id="acquired-total">0</span><span id="acquired-suffix">
+            acquises</span></span>
       </div>
-      <div class="acquired-grid" id="acquired-grid"></div>
-      <p class="empty-state acquired-empty" id="acquired-empty">Votre prochaine compétence commence ici. Explorez le catalogue pour vous lancer.</p>
+      <div class="acquired-card-grid" id="acquired-grid"></div>
+      <p class="empty-message empty-message--acquired" id="acquired-empty">Votre prochaine compétence commence ici.
+        Explorez le catalogue pour vous lancer.</p>
     </section>
   </main>
 
-  <div class="sr-only" id="announcements" role="status" aria-live="polite"></div>
-  <footer class="site-footer">
-    <div class="shell footer-inner">
-      <a class="brand footer-brand" href="#accueil"><span class="brand-mark" aria-hidden="true">S</span><span>skill<span class="brand-accent">shop</span></span></a>
+  <div class="utility--visually-hidden" id="announcements" role="status" aria-live="polite"></div>
+  <footer class="shop-footer">
+    <div class="content-container shop-footer__content">
+      <a class="shop-brand shop-brand--footer" href="#accueil"><span class="shop-brand__mark"
+          aria-hidden="true">S</span><span>skill<span class="shop-brand__accent">shop</span></span></a>
       <p>Un pas à la fois. Une compétence après l'autre.</p>
       <a href="#accueil">Retour en haut ↑</a>
     </div>
   </footer>
 </body>
+
 </html>

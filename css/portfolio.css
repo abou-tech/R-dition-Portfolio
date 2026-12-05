@@ -59,7 +59,8 @@ body {
     gap: 0.5rem;
 }
 
-.menu a {
+.menu a,
+.menu .theme-toggle-button {
     display: block;
     padding: 0.4rem 0 0.4rem 0.9rem;
     border-left: 3px solid transparent;
@@ -67,10 +68,29 @@ body {
     text-decoration: none;
 }
 
+.menu .theme-toggle-button {
+    width: 100%;
+    border-top: 0;
+    border-right: 0;
+    border-bottom: 0;
+    background: transparent;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
 .menu a:hover,
-.menu a:focus-visible {
+.menu a:focus-visible,
+.menu .theme-toggle-button:hover,
+.menu .theme-toggle-button:focus-visible {
     border-left-color: var(--accent);
+    color: var(--interactive-hover-text);
     outline: none;
+}
+
+.theme-toggle-button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
 }
 
 /* Contenu */
@@ -99,7 +119,7 @@ body > main > section {
 
 body > main > section > article {
     min-width: 0;
-    background-color: white;
+    background-color: var(--surface);
     padding: 1rem;
     border-radius: 1rem;
     scroll-margin-top: 2rem;
@@ -160,15 +180,16 @@ body > main > section > article p {
     margin-top: 0.75rem;
     padding: 0.45rem 0.85rem;
     border-radius: 2rem;
-    background: var(--ink);
-    color: var(--side-text);
+    background: var(--interactive-bg);
+    color: var(--interactive-text);
     font-weight: 600;
     text-decoration: none;
 }
 
 .project-link:hover,
 .project-link:focus-visible {
-    background: #263b65;
+    background: var(--interactive-hover-bg);
+    color: var(--interactive-hover-text);
     outline: 3px solid var(--accent);
     outline-offset: 2px;
 }
@@ -223,7 +244,8 @@ body > main > section > article p {
         display: flex;
     }
 
-    .menu a {
+    .menu a,
+    .menu .theme-toggle-button {
         padding: 0.4rem 0.7rem;
         border-left: none;
         border-bottom: 3px solid transparent;
@@ -231,8 +253,15 @@ body > main > section > article p {
     }
 
     .menu a:hover,
-    .menu a:focus-visible {
+    .menu a:focus-visible,
+    .menu .theme-toggle-button:hover,
+    .menu .theme-toggle-button:focus-visible {
         border-bottom-color: var(--accent);
+    }
+
+    .menu .theme-toggle-button {
+        width: auto;
+        text-align: center;
     }
 
     section {

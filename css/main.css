@@ -65,8 +65,8 @@ body {
 
 .filters button:hover,
 .filters button.is-active {
-    background: var(--ink);
-    color: var(--side-text);
+    background: var(--interactive-bg);
+    color: var(--interactive-text);
 }
 
 .projects {
@@ -151,7 +151,8 @@ body {
     gap: 0.5rem;
 }
 
-.menu a {
+.menu a,
+.menu .theme-toggle-button {
     display: block;
     padding: 0.4rem 0 0.4rem 0.9rem;
     border-left: 3px solid transparent;
@@ -159,10 +160,29 @@ body {
     text-decoration: none;
 }
 
+.menu .theme-toggle-button {
+    width: 100%;
+    border-top: 0;
+    border-right: 0;
+    border-bottom: 0;
+    background: transparent;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
 .menu a:hover,
-.menu a:focus-visible {
+.menu a:focus-visible,
+.menu .theme-toggle-button:hover,
+.menu .theme-toggle-button:focus-visible {
     border-left-color: var(--accent);
+    color: var(--interactive-hover-text);
     outline: none;
+}
+
+.theme-toggle-button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
 }
 
 /* Contenu */
@@ -224,15 +244,15 @@ p {
     display: inline-block;
     padding: 0.8rem 1.4rem;
     background: var(--accent);
-    color: var(--ink);
+    color: var(--accent-foreground);
     font-weight: 600;
     text-decoration: none;
     border-radius: 0.4rem;
 }
 
 .button:hover {
-    background: var(--ink);
-    color: var(--side-text);
+    background: var(--interactive-hover-bg);
+    color: var(--interactive-hover-text);
 }
 
 /* Compétences */
@@ -254,8 +274,8 @@ p {
 
 .tags li:hover {
     transform: translateY(-3px);
-    background: var(--ink);
-    color: var(--side-text);
+    background: var(--interactive-bg);
+    color: var(--interactive-text);
 }
 
 @keyframes tag-appear {
@@ -378,7 +398,8 @@ a:focus-visible {
         display: flex;
     }
 
-    .menu a {
+    .menu a,
+    .menu .theme-toggle-button {
         padding: 0.4rem 0.7rem;
         border-left: none;
         border-bottom: 3px solid transparent;
@@ -386,8 +407,15 @@ a:focus-visible {
     }
 
     .menu a:hover,
-    .menu a:focus-visible {
+    .menu a:focus-visible,
+    .menu .theme-toggle-button:hover,
+    .menu .theme-toggle-button:focus-visible {
         border-bottom-color: var(--accent);
+    }
+
+    .menu .theme-toggle-button {
+        width: auto;
+        text-align: center;
     }
 
     section {
@@ -424,18 +452,13 @@ a:focus-visible {
     font: inherit;
     font-weight: 600;
     padding: 0.4rem 1rem;
-    border: 2px solid var(--ink);
+    border: 2px solid var(--interactive-bg);
     border-radius: 2rem;
-    background: transparent;
-    color: var(--ink);
+    background: var(--interactive-bg);
+    color: var(--interactive-text);
     cursor: pointer;
-}
-
-#contact > a {
     text-decoration: none;
     text-align: center;
-    background: var(--ink);
-    color: var(--side-text);
 }
 
 #contact p a {
@@ -451,7 +474,7 @@ a:focus-visible {
 .contacter:hover,
 .contacter:focus-visible {
     background: var(--accent);
-    color: var(--ink);
+    color: var(--accent-foreground);
 }
 
 @media (prefers-reduced-motion: reduce) {

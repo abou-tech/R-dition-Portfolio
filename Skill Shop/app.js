@@ -52,8 +52,8 @@ function loadState() {
     if (!saved) return { credits: INITIAL_CREDITS, cart: [], acquired: [] };
     const parsed = JSON.parse(saved);
     if (!parsed || typeof parsed !== "object" ||
-        !Number.isSafeInteger(parsed.credits) || parsed.credits < 0 ||
-        !isValidIdList(parsed.cart) || !isValidIdList(parsed.acquired)) {
+      !Number.isSafeInteger(parsed.credits) || parsed.credits < 0 ||
+      !isValidIdList(parsed.cart) || !isValidIdList(parsed.acquired)) {
       throw new Error("État enregistré invalide.");
     }
     const acquired = [...new Set(parsed.acquired)];
@@ -98,19 +98,19 @@ function renderCatalogue() {
     const inCart = state.cart.includes(skill.id);
     const card = document.createElement("article");
     card.className = "skill-card";
-    if (acquired) card.classList.add("is-acquired");
-    if (inCart) card.classList.add("is-in-cart");
-    card.addEventListener("pointerenter", () => card.classList.add("is-hovered"));
-    card.addEventListener("pointerleave", () => card.classList.remove("is-hovered"));
+    if (acquired) card.classList.add("skill-card--acquired");
+    if (inCart) card.classList.add("skill-card--in-cart");
+    card.addEventListener("pointerenter", () => card.classList.add("skill-card--hovered"));
+    card.addEventListener("pointerleave", () => card.classList.remove("skill-card--hovered"));
 
     const top = document.createElement("div");
-    top.className = "skill-card-top";
+    top.className = "skill-card__header";
     const icon = document.createElement("span");
-    icon.className = "skill-icon";
+    icon.className = "skill-card__icon";
     icon.setAttribute("aria-hidden", "true");
     icon.textContent = skill.name.charAt(0);
     const category = document.createElement("span");
-    category.className = "category-tag";
+    category.className = "skill-card__category";
     category.textContent = skill.category;
     top.append(icon, category);
 
@@ -119,16 +119,16 @@ function renderCatalogue() {
     const description = document.createElement("p");
     description.textContent = skill.description;
     const bottom = document.createElement("div");
-    bottom.className = "skill-card-bottom";
+    bottom.className = "skill-card__footer";
     const price = document.createElement("span");
-    price.className = "skill-price";
+    price.className = "skill-card__price";
     price.append(document.createTextNode(String(skill.price) + " "));
     const unit = document.createElement("small");
     unit.textContent = "crédits";
     price.append(unit);
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "add-button";
+    const button = document.createElement("action-button");
+    button.type = "action-button";
+    button.className = "skill-card__add-button";
     button.textContent = acquired ? "Acquise ✓" : inCart ? "Dans le panier ✓" : "Ajouter +";
     button.disabled = acquired || inCart;
     button.setAttribute("aria-label", acquired
@@ -138,8 +138,8 @@ function renderCatalogue() {
       state.cart.push(skill.id);
       saveState();
       render();
-      const renderedButton = elements.skillGrid.children[index].querySelector(".add-button");
-      renderedButton.classList.add("is-added");
+      const renderedButton = elements.skillGrid.children[index].querySelector(".skill-card__add-button");
+      renderedButton.classList.add("skill-card__add-button--added");
       announce(skill.name + " ajouté au panier.");
     });
     bottom.append(price, button);
@@ -155,18 +155,18 @@ function renderCart() {
   elements.cartCount.textContent = String(skills.length);
   elements.cartUnit.textContent = skills.length === 1 ? "article" : "articles";
   elements.cartTotal.textContent = String(total);
-  elements.cartEmpty.classList.toggle("is-hidden", skills.length > 0);
+  elements.cartEmpty.classList.toggle("utility--hidden", skills.length > 0);
   elements.buyButton.disabled = skills.length === 0;
   elements.clearCart.disabled = skills.length === 0;
 
   skills.forEach((skill) => {
     const item = document.createElement("li");
-    item.className = "cart-item";
+    item.className = "cart-panel__item";
     const name = document.createElement("span");
-    name.className = "cart-item-name";
+    name.className = "cart-panel__item-name";
     name.textContent = skill.name;
     const price = document.createElement("span");
-    price.className = "cart-item-price";
+    price.className = "cart-panel__item-price";
     price.textContent = skill.price + " crédits";
     item.append(name, price);
     elements.cartList.append(item);
@@ -179,7 +179,7 @@ function renderAcquired() {
   elements.acquiredUnit.textContent = state.acquired.length === 1 ? "compétence" : "compétences";
   elements.acquiredTotal.textContent = String(state.acquired.length);
   elements.acquiredSuffix.textContent = state.acquired.length === 1 ? " acquise" : " acquises";
-  elements.acquiredEmpty.classList.toggle("is-hidden", state.acquired.length > 0);
+  elements.acquiredEmpty.classList.toggle("utility--hidden", state.acquired.length > 0);
 
   state.acquired.forEach((id) => {
     const skill = CATALOGUE.find((item) => item.id === id);
@@ -187,7 +187,7 @@ function renderAcquired() {
     const card = document.createElement("article");
     card.className = "acquired-card";
     const check = document.createElement("span");
-    check.className = "acquired-check";
+    check.className = "acquired-card__check";
     check.setAttribute("aria-hidden", "true");
     check.textContent = "✓";
     const content = document.createElement("div");
@@ -226,8 +226,8 @@ elements.buyButton.addEventListener("click", () => {
   }, 0);
   if (state.credits < total) {
     announce("Solde insuffisant : il manque " + (total - state.credits) + " crédits pour valider cet achat.");
-    elements.buyButton.classList.add("is-confirmed");
-    window.setTimeout(() => elements.buyButton.classList.remove("is-confirmed"), 600);
+    elements.buyButton.classList.add("cart-panel__checkout--confirmed");
+    window.setTimeout(() => elements.buyButton.classList.remove("cart-panel__checkout--confirmed"), 600);
     return;
   }
 
@@ -236,8 +236,8 @@ elements.buyButton.addEventListener("click", () => {
   state.cart = [];
   saveState();
   render();
-  elements.buyButton.classList.add("is-confirmed");
-  window.setTimeout(() => elements.buyButton.classList.remove("is-confirmed"), 600);
+  elements.buyButton.classList.add("cart-panel__checkout--confirmed");
+  window.setTimeout(() => elements.buyButton.classList.remove("cart-panel__checkout--confirmed"), 600);
   announce("Achat validé : " + purchasedCount + (purchasedCount === 1 ? " compétence acquise." : " compétences acquises."));
 });
 
@@ -247,7 +247,7 @@ elements.productionForm.addEventListener("submit", (event) => {
   const hours = Number(input.value);
   if (!Number.isFinite(hours) || hours < 0.5 || hours > 24 || Math.round(hours * 2) !== hours * 2) {
     elements.productionResult.textContent = "Saisissez un temps valide, entre 0,5 et 24 heures, par demi-heure.";
-    elements.productionResult.classList.add("is-error");
+    elements.productionResult.classList.add("production-form__result--error");
     input.focus();
     return;
   }
@@ -255,14 +255,14 @@ elements.productionForm.addEventListener("submit", (event) => {
   const earned = hours * PRODUCTION_RATE;
   if (!Number.isSafeInteger(state.credits + earned)) {
     elements.productionResult.textContent = "Ce gain dépasserait la limite de crédits autorisée.";
-    elements.productionResult.classList.add("is-error");
+    elements.productionResult.classList.add("production-form__result--error");
     return;
   }
 
   state.credits += earned;
   saveState();
   render();
-  elements.productionResult.classList.remove("is-error");
+  elements.productionResult.classList.remove("production-form__result--error");
   elements.productionResult.textContent = "+" + earned + " crédits ajoutés à votre portefeuille.";
   elements.productionButton.disabled = true;
   elements.productionButton.textContent = "Production lancée…";
@@ -277,7 +277,7 @@ document.addEventListener("keydown", (event) => {
   if (event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
   const target = event.target;
   if (target instanceof HTMLElement &&
-      (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT", "BUTTON"].includes(target.tagName))) return;
+    (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT", "BUTTON"].includes(target.tagName))) return;
   if (event.key.toLowerCase() === "c") {
     if (state.cart.length === 0) return;
     state.cart = [];
@@ -285,7 +285,7 @@ document.addEventListener("keydown", (event) => {
     render();
     announce("Le panier a été vidé avec le raccourci clavier.");
   } else if (event.key.toLowerCase() === "p") {
-    const hidden = elements.cartPanel.classList.toggle("is-hidden");
+    const hidden = elements.cartPanel.classList.toggle("utility--hidden");
     announce(hidden ? "Le panier est masqué. Appuyez sur P pour le réafficher." : "Le panier est affiché.");
   }
 });

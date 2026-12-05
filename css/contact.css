@@ -12,8 +12,8 @@ body {
     display: flex;
     min-height: 100vh;
     margin: 0;
-    background: #eef1f6;
-    color: #14213d;
+    background: var(--bg);
+    color: var(--ink);
     font-family: Arial, sans-serif;
     line-height: 1.5;
 }
@@ -36,8 +36,8 @@ body {
     height: 100vh;
     padding: 2.5rem 1.75rem;
     overflow-y: auto;
-    background: #14213d;
-    color: #f4f6fb;
+    background: var(--side);
+    color: var(--side-text);
 }
 
 .menu__name {
@@ -60,17 +60,37 @@ body {
     list-style: none;
 }
 
-.menu a {
+.menu a,
+.menu .theme-toggle-button {
     display: block;
     padding: 0.4rem 0 0.4rem 0.9rem;
     border-left: 3px solid transparent;
-    color: #f4f6fb;
+    color: var(--side-text);
     text-decoration: none;
 }
 
+.menu .theme-toggle-button {
+    width: 100%;
+    border-top: 0;
+    border-right: 0;
+    border-bottom: 0;
+    background: transparent;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
 .menu a:hover,
-.menu a:focus-visible {
-    border-left-color: #f2a541;
+.menu a:focus-visible,
+.menu .theme-toggle-button:hover,
+.menu .theme-toggle-button:focus-visible {
+    border-left-color: var(--accent);
+    color: var(--interactive-hover-text);
+}
+
+.theme-toggle-button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
 }
 
 .contact-page {
@@ -80,7 +100,7 @@ body {
     min-height: 100vh;
     place-items: center;
     padding: clamp(1.25rem, 5vw, 4rem);
-    background: linear-gradient(135deg, #f2a541, #c9d1e0 72%);
+    background: linear-gradient(135deg, var(--accent), var(--line) 72%);
 }
 
 .contact-card {
@@ -89,8 +109,8 @@ body {
     width: min(100%, 64rem);
     overflow: hidden;
     border-radius: 1.25rem;
-    background: #fff;
-    box-shadow: 0 1.25rem 3rem rgb(20 33 61 / 15%);
+    background: var(--surface);
+    box-shadow: 0 1.25rem 3rem var(--shadow);
 }
 
 .contact-illustration {
@@ -98,8 +118,8 @@ body {
     flex-direction: column;
     justify-content: center;
     padding: clamp(1.5rem, 4vw, 3.5rem);
-    background: #14213d;
-    color: #f4f6fb;
+    background: var(--side);
+    color: var(--side-text);
 }
 
 .contact-illustration img {
@@ -110,7 +130,7 @@ body {
 
 .contact-illustration p {
     margin: 0;
-    color: #f4f6fb;
+    color: var(--side-text);
     font-size: 1.15rem;
 }
 
@@ -123,7 +143,7 @@ body {
 
 .contact-form__title {
     margin: 0 0 0.5rem;
-    color: #14213d;
+    color: var(--ink);
     font-size: clamp(1.75rem, 3vw, 2.4rem);
     line-height: 1.15;
 }
@@ -135,7 +155,7 @@ body {
 }
 
 .form-field label {
-    color: #14213d;
+    color: var(--ink);
     font-weight: 600;
 }
 
@@ -143,10 +163,10 @@ body {
     width: 100%;
     min-height: 3rem;
     padding: 0.75rem 0.9rem;
-    border: 1px solid #c9d1e0;
+    border: 1px solid var(--line);
     border-radius: 0.55rem;
-    background: #f8f9fc;
-    color: #14213d;
+    background: var(--field);
+    color: var(--ink);
     font: inherit;
 }
 
@@ -156,8 +176,8 @@ textarea.form-control {
 }
 
 .contact-form .form-control:focus-visible {
-    border-color: #14213d !important;
-    outline: 3px solid rgb(242 165 65 / 60%);
+    border-color: var(--ink) !important;
+    outline: 3px solid rgb(var(--accent-rgb) / 60%);
     outline-offset: 2px;
 }
 
@@ -171,8 +191,8 @@ textarea.form-control {
     padding: 0.7rem 1.4rem;
     border: 0;
     border-radius: 2rem;
-    background: #14213d;
-    color: #f4f6fb;
+    background: var(--side);
+    color: var(--side-text);
     font: inherit;
     font-weight: 700;
     cursor: pointer;
@@ -181,11 +201,12 @@ textarea.form-control {
 
 .contact-submit:hover {
     transform: translateY(-2px);
-    background: #263b65;
+    background: var(--nav-hover);
+    color: var(--interactive-hover-text);
 }
 
 .contact-submit:focus-visible {
-    outline: 3px solid #f2a541 !important;
+    outline: 3px solid var(--accent) !important;
     outline-offset: 3px;
 }
 
@@ -224,10 +245,10 @@ textarea.form-control {
     .menu__toggle {
         display: block;
         padding: 0.2rem 0.6rem;
-        border: 2px solid #f4f6fb;
+        border: 2px solid var(--side-text);
         border-radius: 0.5rem;
         background: transparent;
-        color: #f4f6fb;
+        color: var(--side-text);
         font: inherit;
         font-size: 1.5rem;
         cursor: pointer;
@@ -243,15 +264,23 @@ textarea.form-control {
         display: flex;
     }
 
-    .menu a {
+    .menu a,
+    .menu .theme-toggle-button {
         padding: 0.65rem 0.8rem;
         border-left: 0;
         border-bottom: 3px solid transparent;
     }
 
     .menu a:hover,
-    .menu a:focus-visible {
-        border-bottom-color: #f2a541;
+    .menu a:focus-visible,
+    .menu .theme-toggle-button:hover,
+    .menu .theme-toggle-button:focus-visible {
+        border-bottom-color: var(--accent);
+    }
+
+    .menu .theme-toggle-button {
+        width: auto;
+        text-align: center;
     }
 
     .contact-page {
