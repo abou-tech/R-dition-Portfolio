@@ -126,8 +126,8 @@ function renderCatalogue() {
     const unit = document.createElement("small");
     unit.textContent = "crédits";
     price.append(unit);
-    const button = document.createElement("action-button");
-    button.type = "action-button";
+    const button = document.createElement("button");
+    button.type = "button";
     button.className = "skill-card__add-button";
     button.textContent = acquired ? "Acquise ✓" : inCart ? "Dans le panier ✓" : "Ajouter +";
     button.disabled = acquired || inCart;

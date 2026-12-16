@@ -1,23 +1,24 @@
 Options -Indexes
+DirectoryIndex index.html
 
 RewriteEngine On
 
-# Ne jamais réécrire le fichier XML exclu.
 RewriteRule ^data_exclu\.xml$ - [END,NC]
 
-# Anciennes URLs avec extension vers des URLs propres.
-RewriteRule ^(?:cv|index)\.html$ cv [R=301,L,NC]
-RewriteRule ^portfolio\.html$ portfolio [R=301,L,NC]
-RewriteRule ^contact\.html$ contact [R=301,L,NC]
+RewriteCond %{THE_REQUEST} \s/+(.*/)?(?:cv|index)\.html(?:[\s?]) [NC]
+RewriteRule ^(?:cv|index)\.html$ /%1 [R=301,L,NC,NE]
 
-# URLs propres.
-RewriteRule ^cv/?$ index.html [END,NC]
+RewriteCond %{THE_REQUEST} \s/+(.*/)?portfolio\.html(?:[\s?]) [NC]
+RewriteRule ^portfolio\.html$ /%1portfolio [R=301,L,NC,NE]
+
+RewriteCond %{THE_REQUEST} \s/+(.*/)?contact\.html(?:[\s?]) [NC]
+RewriteRule ^contact\.html$ /%1contact [R=301,L,NC,NE]
+
 RewriteRule ^portfolio/?$ portfolio.html [END,NC]
 RewriteRule ^contact/?$ contact.html [END,NC]
 
-# Gestion des erreurs.
-ErrorDocument 403 /cv/page_403.html
-ErrorDocument 404 /cv/page_404.html
+ErrorDocument 403 /cv/R%C3%A9%C3%A9dition%20Portfolio/page_403.html
+ErrorDocument 404 /cv/R%C3%A9%C3%A9dition%20Portfolio/page_404.html
 
 # En-têtes de sécurité.
 <IfModule mod_headers.c>

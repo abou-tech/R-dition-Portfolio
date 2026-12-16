@@ -18,11 +18,13 @@ L'objectif est de disposer d'une présentation accessible, cohérente et évolut
 
 ### Déroulement du déploiement
 
-Le projet doit être installé exclusivement dans le répertoire `cv` de la racine du serveur universitaire personnel dédié. Le fichier `.htaccess` est placé à la racine de ce répertoire afin d'appliquer les règles au domaine complet du portfolio.
+Le dossier du projet est conservé dans `cv/Réédition Portfolio` sur le serveur universitaire. Le `.htaccess` de ce dépôt est placé à la racine du dossier `Réédition Portfolio`; un second `.htaccess`, placé dans `cv`, redirige l'adresse d'entrée et les routes principales vers ce sous-dossier.
 
-Adresse cible de notation : `http://10.56.8.X/cv/`
+Adresse d'entrée de notation : `http://10.56.8.63/cv/`
 
-La structure initiale des fichiers HTML, CSS, JavaScript, images et dossiers est conservée dans `cv`. Les pages principales sont accessibles avec des URLs propres : `/cv/`, `/portfolio` et `/contact`.
+La structure des fichiers HTML, CSS, JavaScript, images et dossiers reste intacte dans `cv/Réédition Portfolio`. Les URL canoniques sont `/cv/Réédition%20Portfolio/`, `/cv/Réédition%20Portfolio/portfolio` et `/cv/Réédition%20Portfolio/contact`. Les alias `/cv/`, `/cv/portfolio` et `/cv/contact` redirigent vers ces pages.
+
+Le serveur Apache doit autoriser les fichiers `.htaccess` et avoir les modules `mod_rewrite`, `mod_headers`, `mod_deflate` et `mod_expires` activés. Pour l'indexation, `robots.txt` et `sitemap.xml` doivent également être copiés ou rendus accessibles depuis la racine HTTP du serveur, et non uniquement depuis le sous-dossier du projet.
 
 ### Objectif
 
@@ -57,12 +59,12 @@ Le CV au format PDF reste disponible dans [`TP CV.pdf`](./TP%20CV.pdf). Les visu
 
 ### SEO et URLs
 
-- Réécriture des pages principales sous des URLs sans extension : `/cv/`, `/portfolio` et `/contact`
+- Réécriture des pages principales sous des URLs sans extension dans `cv/Réédition Portfolio`
 - Redirection permanente des anciennes URLs `.html`
 - Exclusion explicite de `data_exclu.xml` dans les règles de réécriture
 - Métadonnées de description, titre, auteur et couleur du thème
 - URLs canoniques sur les pages principales
-- Sitemap XML et fichier `robots.txt`
+- Sitemap XML et fichier `robots.txt` configurés pour l'adresse de notation
 
 ### Performance
 
@@ -70,15 +72,14 @@ Le CV au format PDF reste disponible dans [`TP CV.pdf`](./TP%20CV.pdf). Les visu
 - Versions normales et minifiées disponibles pour les fichiers CSS et JavaScript
 - CSS critique de la page d'accueil centralisé dans `css/critical.css`
 - Feuilles de styles restantes chargées de manière asynchrone
-- Mise en cache des ressources statiques configurée dans Apache
-- Compression des contenus textuels activée dans Apache
+- Règles de cache et de compression configurées dans `.htaccess` (elles nécessitent `mod_expires` et `mod_deflate`)
 
 ### Sécurité
 
 - Désactivation du listage des dossiers
 - Protection contre le hotlinking des fichiers images
 - Pages personnalisées pour les erreurs HTTP 403 et 404
-- En-têtes `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` et `Permissions-Policy`
+- En-têtes `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` et `Permissions-Policy` configurés dans `.htaccess` (ils nécessitent `mod_headers`)
 
 ## Aperçu
 
@@ -148,6 +149,9 @@ Réédition Portfolio/
 ├── README.md
 ├── TP CV.pdf
 ├── portfolio.zip
+├── .htaccess
+├── robots.txt
+├── sitemap.xml
 ├── assets/
 ├── certifications/
 ├── css/
@@ -183,7 +187,7 @@ Le portfolio peut être ouvert directement dans un navigateur. Pour une utilisat
 http://localhost/Réédition Portfolio/
 ```
 
-Les pages **index**, **portfolio** et **contact** peuvent ensuite être ouvertes depuis cette adresse.
+Les pages **index**, **portfolio** et **contact** peuvent ensuite être ouvertes depuis cette adresse. Pour que les URL canoniques de production et le sitemap correspondent à l'hébergement universitaire, mettez à jour l'adresse IP dans les métadonnées et fichiers SEO si elle change. Les fichiers `robots.txt` et `sitemap.xml` doivent aussi être accessibles depuis la racine HTTP du serveur pour les robots d'indexation.
 
 ## Application Skill Shop
 
