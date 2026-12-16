@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://abou-tech.github.io/R-dition-Portfolio/sitemap.xml

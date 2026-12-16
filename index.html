@@ -7,22 +7,30 @@
 	<meta name="description"
 		content="Portfolio et CV web d'Aboutou Ouattara, étudiant en Licence professionnelle CRRW, parcours Intégration et Web Design.">
 	<meta content="ABOUTOU OUATTARA" name="author">
+	<meta name="theme-color" content="#14213d">
+	<link rel="canonical" href="/cv/">
 	<title>Aboutou Ouattara | Accueil et CV</title>
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap"
 		rel="stylesheet">
-	<link rel="icon" type="image/png" href="./images/icons/7867852.png" />
-	<link rel="stylesheet" href="./css/main.css">
-	<link rel="stylesheet" href="./css/theme.css">
+	<link rel="icon" type="image/webp" href="./images/icons/7867852.webp" />
+	<link rel="preload" href="./css/critical.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+	<link rel="preload" href="./css/main.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+	<link rel="preload" href="./css/theme.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+	<noscript>
+		<link rel="stylesheet" href="./css/critical.min.css">
+		<link rel="stylesheet" href="./css/main.min.css">
+		<link rel="stylesheet" href="./css/theme.min.css">
+	</noscript>
 	<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js" defer></script>
-	<script src="./js/theme.js" defer></script>
-	<script src="./js/script.js" defer></script>
+	<script src="./js/theme.min.js" defer></script>
+	<script src="./js/script.min.js" defer></script>
 </head>
 
 <body>
 	<nav class="menu" aria-label="Navigation principale">
-		<img src="./images/Portrait professionnel en costume noir.png" alt="Portrait professionnel d'Aboutou Ouattara" class="profil">
+		<img src="./images/Portrait professionnel en costume noir.webp" alt="Portrait professionnel d'Aboutou Ouattara" class="profil">
 		<p class="menu__name">Aboutou<br>Ouattara</p>
 		<button class="menu__toggle" type="button" aria-expanded="false" aria-controls="menu-liens"
 			aria-label="Ouvrir le menu">☰</button>
@@ -64,7 +72,7 @@
 				projets web innovants.</p>
 		</section>
 		<section id="portfolio">
-			<a href="portfolio.html">
+			<a href="portfolio">
 				<h2>Portfolio</h2>
 			</a>
 			<div class="filters">
@@ -75,53 +83,53 @@
 
 			<div class="projects">
 				<figure class="project" data-category="professionnels">
-					<a href="projets/atlantik-app1.png" class="img-pop-up">
-						<img src="projets/atlantik-app1.png" alt="Application Atlantik, page d'accueil">
+					<a href="projets/atlantik-app1.webp" class="img-pop-up">
+						<img src="projets/atlantik-app1.webp" alt="Application Atlantik, page d'accueil">
 					</a>
 					<figcaption>
 						<h3>Application Atlantik</h3>
 						<p>Page d'accueil</p>
-						<a class="project-details" href="portfolio.html#atlantik">Découvrir le projet</a>
+						<a class="project-details" href="portfolio#atlantik">Découvrir le projet</a>
 					</figcaption>
 				</figure>
 				<figure class="project" data-category="professionnels">
-					<a href="projets/bibliodrive1.png" class="img-pop-up">
-						<img src="projets/bibliodrive1.png" alt="Application Bibliodrive">
+					<a href="projets/bibliodrive1.webp" class="img-pop-up">
+						<img src="projets/bibliodrive1.webp" alt="Application Bibliodrive">
 					</a>
 					<figcaption>
 						<h3>Application Bibliodrive</h3>
 						<p>Page d'accueil</p>
-						<a class="project-details" href="portfolio.html#bibliodrive">Découvrir le projet</a>
+						<a class="project-details" href="portfolio#bibliodrive">Découvrir le projet</a>
 					</figcaption>
 				</figure>
 				<figure class="project" data-category="professionnels">
-					<a href="projets/javaprojetAsso1.jpg">
-						<img src="projets/javaprojetAsso1.jpg" alt="Application Java">
+					<a href="projets/javaprojetAsso1.webp">
+						<img src="projets/javaprojetAsso1.webp" alt="Application Java">
 					</a>
 					<figcaption>
 						<h3>Application Autisme</h3>
 						<p>Page d'accueil</p>
-						<a class="project-details" href="portfolio.html#autisme-tregor">Découvrir le projet</a>
+						<a class="project-details" href="portfolio#autisme-tregor">Découvrir le projet</a>
 					</figcaption>
 				</figure>
 				<figure class="project" data-category="professionnels">
-					<a href="projets/symfony1.jpg">
-						<img src="projets/symfony1.jpg" alt="Application symfony">
+					<a href="projets/symfony1.webp">
+						<img src="projets/symfony1.webp" alt="Application symfony">
 					</a>
 					<figcaption>
 						<h3>Application Port de Pontrieux</h3>
 						<p>Page d'accueil</p>
-						<a class="project-details" href="portfolio.html#port-pontrieux">Découvrir le projet</a>
+						<a class="project-details" href="portfolio#port-pontrieux">Découvrir le projet</a>
 					</figcaption>
 				</figure>
 				<figure class="project" data-category="personnels">
-					<a href="projets/maquette.png">
-						<img src="projets/maquette.png" alt="Maquette du site vitrine du Pôle de Santé">
+					<a href="projets/maquette.webp">
+						<img src="projets/maquette.webp" alt="Maquette du site vitrine du Pôle de Santé">
 					</a>
 					<figcaption>
 						<h3>Site vitrine du Pôle de Santé</h3>
 						<p>Maquette de site vitrine</p>
-						<a class="project-details" href="portfolio.html#pole-sante">Découvrir le projet</a>
+						<a class="project-details" href="portfolio#pole-sante">Découvrir le projet</a>
 					</figcaption>
 				</figure>
 			</div>
@@ -130,13 +138,13 @@
 			<h2>Certifications</h2>
 			<div class="mes-certifs">
 				<figure>
-					<a href="certifications/attestationsecnum_page-0001.jpg">
-						<img src="certifications/attestationsecnum_page-0001.jpg" alt="Certifications MOOC">
+					<a href="certifications/attestationsecnum_page-0001.webp">
+						<img src="certifications/attestationsecnum_page-0001.webp" alt="Certifications MOOC">
 					</a>
 				</figure>
 				<figure>
-					<a href="certifications/AttestationSensCyber.jpg">
-						<img src="certifications/AttestationSensCyber.jpg" alt="Attestation sens cyber">
+					<a href="certifications/AttestationSensCyber.webp">
+						<img src="certifications/AttestationSensCyber.webp" alt="Attestation sens cyber">
 					</a>
 				</figure>
 			</div>
@@ -225,7 +233,7 @@
 		<footer id="contact">
 			<h2>Contact</h2>
 			<p>Vous pouvez me joindre par e-mail : <a href="mailto:aboutou.ouattara@etudiant.univ-reims.fr">aboutou.ouattara@etudiant.univ-reims.fr</a></p>
-			<a href="contact.html" class="contacter">Accéder au formulaire</a>
+			<a href="contact" class="contacter">Accéder au formulaire</a>
 			<p class="site-footer__copyright">&copy; 2026 Aboutou Ouattara</p>
 		</footer>
 	</main>
