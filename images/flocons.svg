@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480">
+  <defs>
+    <path id="branche" d="M0-20V20M0-12l-5-5m5 5 5-5M0 12l-5 5m5-5 5 5"/>
+    <g id="cristal" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <use href="#branche"/>
+      <use href="#branche" transform="rotate(60)"/>
+      <use href="#branche" transform="rotate(120)"/>
+      <circle r="2" fill="currentColor" stroke="none"/>
+    </g>
+    <filter id="halo" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="1.8"/>
+    </filter>
+  </defs>
+  <g color="#28a9e8" stroke-width="2">
+    <use href="#cristal" transform="translate(75 80) scale(.7)" opacity=".8"/>
+    <use href="#cristal" transform="translate(370 90) scale(1.05)" opacity=".85"/>
+    <use href="#cristal" transform="translate(115 350) scale(.9)" opacity=".72" filter="url(#halo)"/>
+    <use href="#cristal" transform="translate(380 365) scale(.55)" opacity=".9"/>
+  </g>
+</svg>

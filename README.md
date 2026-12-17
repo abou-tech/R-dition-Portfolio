@@ -22,7 +22,7 @@ Le dossier du projet est conservé dans `cv/Réédition Portfolio` sur le serveu
 
 Adresse d'entrée de notation : `http://10.56.8.63/cv/`
 
-La structure des fichiers HTML, CSS, JavaScript, images et dossiers reste intacte dans `cv/Réédition Portfolio`. Les URL canoniques sont `/cv/Réédition%20Portfolio/`, `/cv/Réédition%20Portfolio/portfolio` et `/cv/Réédition%20Portfolio/contact`. Les alias `/cv/`, `/cv/portfolio` et `/cv/contact` redirigent vers ces pages.
+La structure des fichiers HTML, CSS, JavaScript, images et dossiers reste intacte dans `cv/Réédition Portfolio`. Les URL canoniques sont `/cv/Réédition%20Portfolio/`, `/cv/Réédition%20Portfolio/cv`, `/cv/Réédition%20Portfolio/portfolio` et `/cv/Réédition%20Portfolio/contact`. Les alias `/cv/`, `/cv/cv`, `/cv/portfolio` et `/cv/contact` redirigent vers ces pages. `/cv/Réédition%20Portfolio/formations` redirige vers la section Formations de la page CV.
 
 Le serveur Apache doit autoriser les fichiers `.htaccess` et avoir les modules `mod_rewrite`, `mod_headers`, `mod_deflate` et `mod_expires` activés. Pour l'indexation, `robots.txt` et `sitemap.xml` doivent également être copiés ou rendus accessibles depuis la racine HTTP du serveur, et non uniquement depuis le sous-dossier du projet.
 
@@ -36,7 +36,7 @@ Le besoin consiste à centraliser sur une interface unique les éléments néces
 
 ### Réalisations
 
-- Création d'une page d'accueil structurée comme un CV numérique
+- Création d'une page d'accueil structurée comme un CV web
 - Mise en place d'une navigation responsive
 - Présentation détaillée de projets personnels et professionnels
 - Ajout d'un système de filtrage des projets
@@ -55,7 +55,7 @@ Le développement peut être exécuté avec un serveur web local tel que XAMPP. 
 
 Le projet fournit un portfolio consultable sur ordinateur et sur mobile. La navigation, le changement de thème et les interactions JavaScript sont centralisés afin de maintenir une expérience homogène entre les différentes pages.
 
-Le CV au format PDF reste disponible dans [`TP CV.pdf`](./TP%20CV.pdf). Les visuels, maquettes et captures des projets sont conservés dans le dossier [`projets/`](./projets/).
+Le sujet et les critères du TP sont disponibles dans [`TP CV.pdf`](./TP%20CV.pdf). Les visuels, maquettes et captures des projets sont conservés dans le dossier [`projets/`](./projets/).
 
 ### SEO et URLs
 
@@ -83,7 +83,7 @@ Le CV au format PDF reste disponible dans [`TP CV.pdf`](./TP%20CV.pdf). Les visu
 
 ## Aperçu
 
-- Page d'accueil et CV numérique
+- Page d'accueil structurée comme un CV web
 - Présentation du profil et des centres d'intérêt
 - Parcours de formation et expériences professionnelles
 - Galerie de projets professionnels et personnels
@@ -95,7 +95,8 @@ Le CV au format PDF reste disponible dans [`TP CV.pdf`](./TP%20CV.pdf). Les visu
 
 | Page | Description |
 | --- | --- |
-| `index.html` | Accueil, à propos, compétences, formations, expériences et contact |
+| `index.html` | Accueil, profil et aperçu du parcours |
+| `cv.html` | CV web détaillé avec expériences, formations, compétences et centres d'intérêt |
 | `portfolio.html` | Présentation détaillée des projets et captures d'écran |
 | `contact.html` | Formulaire de prise de contact |
 | `Skill Shop/index.html` | Application de gestion de crédits et d'acquisition de compétences |
@@ -144,6 +145,7 @@ Le CV au format PDF reste disponible dans [`TP CV.pdf`](./TP%20CV.pdf). Les visu
 ```text
 Réédition Portfolio/
 ├── index.html
+├── cv.html
 ├── portfolio.html
 ├── contact.html
 ├── README.md

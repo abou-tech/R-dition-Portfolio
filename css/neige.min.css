@@ -1,0 +1,52 @@
+html.neige body::before,
+html.neige body::after {
+    content: "";
+    position: fixed;
+    top: calc(var(--chute) * -1);
+    left: calc(var(--derive) * -1);
+    width: calc(100% + var(--derive));
+    height: calc(100% + var(--chute));
+    z-index: 9999;
+    pointer-events: none;
+    background-repeat: repeat;
+    will-change: transform;
+    animation: chute-neige var(--duree) linear infinite
+}
+
+html.neige body::before {
+    --derive: 100px;
+    --chute: 200px;
+    --duree: 12s;
+    background-image: url("../images/flocons.svg?v=3");
+    background-size: 100px 100px
+}
+
+html.neige body::after {
+    --derive: 220px;
+    --chute: 220px;
+    --duree: 10s;
+    background-image: url("../images/flocons.svg?v=3");
+    background-size: 220px 220px
+}
+
+@keyframes chute-neige {
+    to {
+        transform: translate3d(var(--derive), var(--chute), 0)
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+
+    body::before,
+    body::after {
+        display: none
+    }
+}
+
+@media print {
+
+    body::before,
+    body::after {
+        display: none
+    }
+}

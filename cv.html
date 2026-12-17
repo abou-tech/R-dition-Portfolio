@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CV d'Aboutou Ouattara : expériences, formations, compétences et centres d'intérêt.">
+  <meta name="author" content="Aboutou Ouattara">
+  <meta name="theme-color" content="#14213d">
+  <link rel="canonical" href="http://10.56.8.63/cv/R%C3%A9%C3%A9dition%20Portfolio/cv">
+  <title>CV | Aboutou Ouattara</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap"
+    rel="stylesheet">
+  <link rel="icon" type="image/webp" href="./images/icons/7867852.webp">
+  <link rel="stylesheet" href="./css/main.min.css?v=2">
+  <link rel="stylesheet" href="./css/theme.min.css">
+  <link rel="stylesheet" href="./css/neige.min.css?v=5">
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js" defer></script>
+  <script src="./js/theme.min.js" defer></script>
+  <script src="./js/script.min.js" defer></script>
+  <script src="./js/neige.min.js" defer></script>
+</head>
+
+<body>
+  <nav class="menu" aria-label="Navigation principale">
+    <img src="./images/Portrait professionnel en costume noir.webp" alt="Portrait professionnel d'Aboutou Ouattara"
+      class="profil">
+    <p class="menu__name">Aboutou<br>Ouattara</p>
+    <button class="menu__toggle" type="button" aria-expanded="false" aria-controls="menu-liens"
+      aria-label="Ouvrir le menu">☰</button>
+    <button class="theme-toggle-button" id="theme-toggle" type="button" aria-label="Basculer le thème clair/sombre"
+      aria-pressed="false">Mode sombre</button>
+    <ul id="menu-liens">
+      <li><a href="./#accueil">Accueil</a></li>
+      <li><a href="./#apropos">À propos</a></li>
+      <li><a href="./#portfolio">Portfolio</a></li>
+      <li><a href="Skill%20Shop/index.html">Skill Shop</a></li>
+      <li><a href="./#certifications">Certifications</a></li>
+      <li><a href="./#competences">Compétences</a></li>
+      <li><a href="./#interets">Centres d’intérêt</a></li>
+      <li><a href="formations" aria-current="location">Formations</a></li>
+      <li><a href="#experiences">Expériences</a></li>
+      <li><a href="./#contact">Contact</a></li>
+      <li id="qrcode"></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section aria-labelledby="cv-title">
+      <h1 id="cv-title">Curriculum vitae</h1>
+      <h2>Aboutou Ouattara</h2>
+      <p>Étudiant en Licence professionnelle CRRW, parcours Intégration et Web Design, et développeur full stack.</p>
+      <p><a href="mailto:aboutou.ouattara@etudiant.univ-reims.fr">aboutou.ouattara@etudiant.univ-reims.fr</a></p>
+    </section>
+
+    <section id="experiences" aria-labelledby="experiences-title">
+      <h2 id="experiences-title">Expériences professionnelles</h2>
+      <ol class="timeline">
+        <li>
+          <h3>Réalisation d'une FAQ</h3>
+          <p class="meta">PRESCOM, janvier 2025 à février 2025</p>
+          <p>Développement d'une application FAQ centralisant les réponses aux questions récurrentes.</p>
+          <ul class="details">
+            <li>Récupération de données de services externes via SOAP.</li>
+            <li>Développement en Angular et TypeScript avec Angular Material.</li>
+            <li>Appels HTTP entre le front-end et le back-end, tests d'intégration et tests utilisateurs.</li>
+          </ul>
+        </li>
+        <li>
+          <h3>Automatisation et tests de non-régression sur IHM</h3>
+          <p class="meta">PRESCOM, juin 2024 à juillet 2024</p>
+          <p>Automatisation de l'installation d'OS et de logiciels pour exécuter des tests sur des interfaces web.</p>
+          <ul class="details">
+            <li>Environnement de test sous Windows avec Python, Robot Framework, RIDE, Node.js et Java.</li>
+            <li>Tests automatisés sur trois interfaces web de télécommunications.</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <section id="formations" aria-labelledby="formations-title">
+      <h2 id="formations-title">Formations</h2>
+      <ol class="timeline">
+        <li>
+          <h3>Licence professionnelle CRRW, parcours Intégration et Web Design</h3>
+          <p class="meta">URCA, Charleville-Mézières, septembre 2026 à juillet 2027</p>
+        </li>
+        <li>
+          <h3>Classe préparatoire ATS</h3>
+          <p class="meta">Lycée Félix Le Dantec, Lannion, septembre 2025 à juin 2026</p>
+        </li>
+        <li>
+          <h3>BTS SIO, option SLAM</h3>
+          <p class="meta">Lycée François Rabelais, Saint-Brieuc, septembre 2023 à mai 2025</p>
+        </li>
+        <li>
+          <h3>BUT Réseaux &amp; Télécoms</h3>
+          <p class="meta">Université de Rennes 1, Lannion, septembre 2022 à juin 2023</p>
+        </li>
+        <li>
+          <h3>Bac STI2D, option Énergies et Environnement</h3>
+          <p class="meta">Lycée Félix Le Dantec, Lannion, septembre 2019 à juillet 2022</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="competences" aria-labelledby="competences-title">
+      <h2 id="competences-title">Compétences</h2>
+      <ul class="tags">
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+        <li>Java</li>
+        <li>Git</li>
+        <li>Responsive design</li>
+        <li>PHP</li>
+        <li>Python</li>
+        <li>TypeScript</li>
+      </ul>
+    </section>
+
+    <section id="interets" aria-labelledby="interets-title">
+      <h2 id="interets-title">Centres d’intérêt</h2>
+      <ul class="tags">
+        <li>Développement web</li>
+        <li>Nouvelles technologies</li>
+        <li>Conception UI/UX</li>
+        <li>Création d’applications</li>
+      </ul>
+    </section>
+  </main>
+</body>
+
+</html>

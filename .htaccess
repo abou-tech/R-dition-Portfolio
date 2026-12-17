@@ -5,8 +5,11 @@ RewriteEngine On
 
 RewriteRule ^data_exclu\.xml$ - [END,NC]
 
-RewriteCond %{THE_REQUEST} \s/+(.*/)?(?:cv|index)\.html(?:[\s?]) [NC]
-RewriteRule ^(?:cv|index)\.html$ /%1 [R=301,L,NC,NE]
+RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html(?:[\s?]) [NC]
+RewriteRule ^index\.html$ /%1 [R=301,L,NC,NE]
+
+RewriteCond %{THE_REQUEST} \s/+(.*/)?cv\.html(?:[\s?]) [NC]
+RewriteRule ^cv\.html$ /%1cv [R=301,L,NC,NE]
 
 RewriteCond %{THE_REQUEST} \s/+(.*/)?portfolio\.html(?:[\s?]) [NC]
 RewriteRule ^portfolio\.html$ /%1portfolio [R=301,L,NC,NE]
@@ -16,6 +19,12 @@ RewriteRule ^contact\.html$ /%1contact [R=301,L,NC,NE]
 
 RewriteRule ^portfolio/?$ portfolio.html [END,NC]
 RewriteRule ^contact/?$ contact.html [END,NC]
+RewriteCond %{THE_REQUEST} \s/+(.*/)?cv/[\s?] [NC]
+RewriteRule ^cv/$ /%1cv [R=301,L,NC,NE]
+RewriteRule ^cv$ cv.html [END,NC]
+
+RewriteCond %{THE_REQUEST} \s/+(.*/)?formations/?[\s?] [NC]
+RewriteRule ^formations/?$ /%1cv#formations [R=302,L,NC,NE]
 
 ErrorDocument 403 /cv/R%C3%A9%C3%A9dition%20Portfolio/page_403.html
 ErrorDocument 404 /cv/R%C3%A9%C3%A9dition%20Portfolio/page_404.html

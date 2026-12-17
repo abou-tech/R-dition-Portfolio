@@ -16,16 +16,18 @@
 		rel="stylesheet">
 	<link rel="icon" type="image/webp" href="./images/icons/7867852.webp" />
 	<link rel="preload" href="./css/critical.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-	<link rel="preload" href="./css/main.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+	<link rel="preload" href="./css/main.min.css?v=2" as="style" onload="this.onload=null;this.rel='stylesheet'">
 	<link rel="preload" href="./css/theme.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
 	<noscript>
 		<link rel="stylesheet" href="./css/critical.min.css">
-		<link rel="stylesheet" href="./css/main.min.css">
+		<link rel="stylesheet" href="./css/main.min.css?v=2">
 		<link rel="stylesheet" href="./css/theme.min.css">
 	</noscript>
 	<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js" defer></script>
 	<script src="./js/theme.min.js" defer></script>
 	<script src="./js/script.min.js" defer></script>
+	<link rel="stylesheet" href="css/neige.min.css?v=5">
+	<script src="js/neige.min.js" defer></script>	
 </head>
 
 <body>
@@ -37,7 +39,7 @@
 		<button class="theme-toggle-button" id="theme-toggle" type="button" aria-label="Basculer le thème clair/sombre"
 			aria-pressed="false">Mode sombre</button>
 		<ul id="menu-liens">
-			<li><a href="#accueil">Accueil</a></li>
+			<li><a href="#accueil" aria-current="page">Accueil</a></li>
 			<li><a href="#apropos">À propos</a></li>
 			<li><a href="#portfolio">Portfolio</a></li>
 			<li><a href="./Skill%20Shop/index.html">Skill Shop</a></li>
@@ -174,7 +176,9 @@
 		</section>
 
 		<section id="formations">
-			<h2>Formations</h2>
+			<a href="formations">
+				<h2>Formations</h2>
+			</a>
 			<ol class="timeline">
 				<li>
 					<h3>Licence pro CRRW (Conception, Rédaction et Réalisation Web), parcours Intégration et Web Design
